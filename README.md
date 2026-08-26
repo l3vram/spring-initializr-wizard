@@ -1,14 +1,63 @@
 # Spring Initializr Wizard
 
-[![Build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/spring-init-io/spring-init-io)
+A JetBrains plugin that creates Spring Boot projects from any Spring Initializr
+server directly from the **New Project** wizard. Works in IntelliJ IDEA
+**Community** and all IntelliJ-based IDEs — not just Ultimate.
 
-A JetBrains IDE plugin that creates Spring Boot projects from any Spring
-Initializr server — [https://start.spring.io](https://start.spring.io) by
-default — directly from the New Project wizard. It runs in IntelliJ IDEA
-Community Edition and all IntelliJ-based IDEs; it does not require Ultimate.
+> ![screenshot](docs/screenshot.png)
 
-The wizard talks to a Spring Initializr server over HTTP, lets you pick
-dependencies, and generates a ready-to-open project. This repository is the
-plugin skeleton: it establishes a verified build baseline (`./gradlew build`,
-`./gradlew test`, and `./gradlew verifyPlugin` all exit 0) on which the
-real generation features are built in later plans.
+## Features
+
+- New Project wizard entry for Spring Initializr alongside the built-in options.
+- Point at any Initializr-compatible server (defaults to `https://start.spring.io`).
+- Pick language, build tool, Java version, packaging, and dependencies.
+- Generates a ready-to-open project on disk.
+- Runs on IntelliJ IDEA Community (the built-in Spring wizard is Ultimate-only).
+
+## Install
+
+- **Marketplace:** search "Spring Initializr Wizard" in IDEA ▸ Plugins ▸ Marketplace.
+- **From disk:** download the zip from the releases page and install via
+  Settings ▸ Plugins ▸ ⚙ ▸ Install Plugin from Disk.
+
+## Usage
+
+1. File ▸ New ▸ Project… ▸ **Spring Initializr Wizard**.
+2. Set the server URL (default `https://start.spring.io`).
+3. Choose language / build tool / Java version / packaging.
+4. Add the dependencies you need and click **Next**.
+5. Pick a location and finish — the project is generated and opened.
+
+## Configuration
+
+The **Server URL** field lets you target a self-hosted or mirrored Initializr
+instance (for air-gapped or corporate setups). Leave it at the default to use
+the public service.
+
+## FAQ
+
+**How is this different from Ultimate's built-in Spring wizard?**
+The built-in Initializr integration ships only with IntelliJ IDEA Ultimate. This
+plugin brings the same flow to the free Community edition and other IntelliJ
+platforms.
+
+## Disclaimer
+
+This plugin uses the public Spring Initializr API; not affiliated with VMware Tanzu/Broadcom. Spring and Spring Boot are trademarks of their respective owners.
+
+## License
+
+Apache-2.0. See `LICENSE`.
+
+## Development
+
+```bash
+./gradlew runIde        # launch a sandbox IDE with the plugin installed
+./gradlew buildPlugin   # produce the distributable zip
+./gradlew verifyPlugin  # run the IntelliJ Plugin Verifier
+```
+
+## Acknowledgments
+
+Built on top of [spring-io/initializr](https://github.com/spring-io/initializr),
+the engine behind start.spring.io.
