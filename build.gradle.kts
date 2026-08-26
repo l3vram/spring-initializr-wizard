@@ -1,3 +1,5 @@
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
+
 plugins {
     id("java")
     id("org.jetbrains.kotlin.jvm") version "2.1.20"
@@ -38,7 +40,10 @@ intellijPlatform {
     }
     pluginVerification {
         ides {
-            recommended()
+            ide(IntelliJPlatformType.IntellijIdeaCommunity, "2024.2.4")
+            ide(IntelliJPlatformType.IntellijIdeaCommunity, "2024.3.7")
+            ide(IntelliJPlatformType.IntellijIdeaCommunity, "2025.1.7")
+            ide(IntelliJPlatformType.IntellijIdeaCommunity, "2025.2.6")
         }
     }
 }
