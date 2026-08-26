@@ -6,6 +6,8 @@
         Creates Spring Boot projects from any Spring Initializr server
         (https://start.spring.io by default) directly from the New Project
         wizard. Works in IntelliJ IDEA Community and all IntelliJ-based IDEs.
+        Uses the public Spring Initializr API; not affiliated with
+        VMware Tanzu/Broadcom.
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>

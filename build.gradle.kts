@@ -37,6 +37,9 @@ intellijPlatform {
             sinceBuild = "241"
             untilBuild = provider { null }
         }
+        changeNotes = providers.fileContents(layout.projectDirectory.file("CHANGELOG.md"))
+            .asText
+            .get()
     }
     pluginVerification {
         ides {
@@ -45,6 +48,9 @@ intellijPlatform {
             ide(IntelliJPlatformType.IntellijIdeaCommunity, "2025.1.7")
             ide(IntelliJPlatformType.IntellijIdeaCommunity, "2025.2.6")
         }
+    }
+    publishing {
+        token = providers.environmentVariable("PUBLISH_TOKEN")
     }
 }
 
