@@ -1,0 +1,94 @@
+{
+  "run": "2026-08-25-spring-initializr-plugin",
+  "objective": "IntelliJ plugin: Spring Initializr New Project wizard (Community), production-grade, marketplace-ready",
+  "phase": "plan",
+  "gates": {
+    "A": "pending",
+    "B": "pending"
+  },
+  "waves": [
+    [
+      "001"
+    ],
+    [
+      "002",
+      "005"
+    ],
+    [
+      "003"
+    ],
+    [
+      "004"
+    ]
+  ],
+  "current_wave": 0,
+  "plans": [
+    {
+      "id": "001",
+      "role": "backend-dev",
+      "tier": "sonnet",
+      "status": "pending",
+      "attempts": 0,
+      "deps": [],
+      "worktree": "wt-001",
+      "review": null
+    },
+    {
+      "id": "002",
+      "role": "backend-dev",
+      "tier": "haiku",
+      "status": "pending",
+      "attempts": 0,
+      "deps": [
+        "001"
+      ],
+      "worktree": "wt-002",
+      "review": null
+    },
+    {
+      "id": "005",
+      "role": "docs",
+      "tier": "haiku",
+      "status": "pending",
+      "attempts": 0,
+      "deps": [
+        "001"
+      ],
+      "worktree": "wt-005",
+      "review": null
+    },
+    {
+      "id": "003",
+      "role": "frontend-dev",
+      "tier": "sonnet",
+      "status": "pending",
+      "attempts": 0,
+      "deps": [
+        "001",
+        "002"
+      ],
+      "worktree": "wt-003",
+      "review": null
+    },
+    {
+      "id": "004",
+      "role": "backend-dev",
+      "tier": "sonnet",
+      "status": "pending",
+      "attempts": 0,
+      "deps": [
+        "002",
+        "003"
+      ],
+      "worktree": "wt-004",
+      "review": null
+    }
+  ],
+  "budget": {
+    "by_phase": {},
+    "by_tier": {},
+    "by_plan": {},
+    "spawns": 0,
+    "notes": ""
+  }
+}
