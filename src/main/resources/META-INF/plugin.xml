@@ -1,0 +1,18 @@
+<idea-plugin>
+    <id>io.springinitio.initializr</id>
+    <name>Spring Initializr Wizard</name>
+    <vendor>spring-init-io</vendor>
+    <description><![CDATA[
+        Creates Spring Boot projects from any Spring Initializr server
+        (https://start.spring.io by default) directly from the New Project
+        wizard. Works in IntelliJ IDEA Community and all IntelliJ-based IDEs.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <moduleBuilder
+            builderClass="io.springinitio.initializr.SpringInitializrModuleBuilder"/>
+    </extensions>
+</idea-plugin>
