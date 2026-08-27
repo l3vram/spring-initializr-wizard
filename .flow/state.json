@@ -3,8 +3,8 @@
   "objective": "IntelliJ plugin: Spring Initializr New Project wizard (Community), production-grade, marketplace-ready",
   "phase": "plan",
   "gates": {
-    "A": "pending",
-    "B": "pending"
+    "A": "approved",
+    "B": "approved"
   },
   "waves": [
     [
@@ -21,24 +21,25 @@
       "004"
     ]
   ],
-  "current_wave": 0,
+  "current_wave": 3,
   "plans": [
     {
       "id": "001",
       "role": "backend-dev",
       "tier": "sonnet",
-      "status": "pending",
-      "attempts": 0,
+      "status": "green",
+      "attempts": 2,
       "deps": [],
       "worktree": "wt-001",
-      "review": null
+      "review": null,
+      "reason": "revision: explicit ides"
     },
     {
       "id": "002",
       "role": "backend-dev",
       "tier": "haiku",
-      "status": "pending",
-      "attempts": 0,
+      "status": "green",
+      "attempts": 1,
       "deps": [
         "001"
       ],
@@ -49,8 +50,8 @@
       "id": "005",
       "role": "docs",
       "tier": "haiku",
-      "status": "pending",
-      "attempts": 0,
+      "status": "green",
+      "attempts": 1,
       "deps": [
         "001"
       ],
@@ -61,8 +62,8 @@
       "id": "003",
       "role": "frontend-dev",
       "tier": "sonnet",
-      "status": "pending",
-      "attempts": 0,
+      "status": "green",
+      "attempts": 1,
       "deps": [
         "001",
         "002"
@@ -74,14 +75,15 @@
       "id": "004",
       "role": "backend-dev",
       "tier": "sonnet",
-      "status": "pending",
-      "attempts": 0,
+      "status": "green",
+      "attempts": 2,
       "deps": [
         "002",
         "003"
       ],
       "worktree": "wt-004",
-      "review": null
+      "review": null,
+      "reason": "revision: finish tests+verify+commit"
     }
   ],
   "budget": {
