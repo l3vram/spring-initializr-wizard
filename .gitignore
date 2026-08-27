@@ -7,3 +7,6 @@ local.properties
 .flow/
 plans/.artifacts/
 .DS_Store
+
+# Claude Code agent worktrees
+.claude/
