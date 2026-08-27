@@ -84,11 +84,13 @@ class SpringInitializrModuleBuilder : ModuleBuilder() {
     override fun commitModule(project: Project, model: ModifiableModuleModel?): com.intellij.openapi.module.Module? {
         val dir = targetDir ?: return super.commitModule(project, model)
         val request = state.toGenerationRequest()
+        val client = InitializrClient(state.serverUrl.ifBlank { "https://start.spring.io" })
+        var failure: String? = null
         val ok = ProgressManager.getInstance().runProcessWithProgressSynchronously(
             {
                 val indicator = ProgressManager.getInstance().progressIndicator
                 try {
-                    val result = ProjectGenerator(InitializrClient()).generate(request, dir.toPath(), indicator)
+                    val result = ProjectGenerator(client).generate(request, dir.toPath(), indicator)
                     if (result.skippedEntries.isNotEmpty()) {
                         com.intellij.openapi.diagnostic.Logger.getInstance(
                             SpringInitializrModuleBuilder::class.java
@@ -96,17 +98,17 @@ class SpringInitializrModuleBuilder : ModuleBuilder() {
                     }
                     VfsUtil.markDirtyAndRefresh(true, true, true, dir)
                 } catch (e: InitializrException) {
-                    Messages.showErrorDialog(
-                        e.message ?: "Unknown error during project generation",
-                        "Project Generation Failed"
-                    )
-                    throw RuntimeException(e.message ?: "Project Generation Failed")
+                    failure = e.message ?: "Unknown error during project generation"
                 }
             },
             "Generating Spring Boot project",
             true,
             project
         )
+        if (failure != null) {
+            Messages.showErrorDialog(project, failure, "Project Generation Failed")
+            throw RuntimeException(failure)
+        }
         if (!ok) {
             throw RuntimeException("Project generation was cancelled")
         }
