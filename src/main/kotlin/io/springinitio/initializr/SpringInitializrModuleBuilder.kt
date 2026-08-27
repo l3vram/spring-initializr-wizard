@@ -19,6 +19,7 @@ import io.springinitio.initializr.client.InitializrClient
 import io.springinitio.initializr.client.InitializrException
 import io.springinitio.initializr.client.InitializrMetadata
 import io.springinitio.initializr.gen.ProjectGenerator
+import io.springinitio.initializr.settings.InitializrSettings
 import io.springinitio.initializr.ui.DependenciesStep
 import io.springinitio.initializr.ui.SettingsStep
 import io.springinitio.initializr.ui.WizardState
@@ -44,12 +45,13 @@ class SpringInitializrModuleBuilder : ModuleBuilder() {
         context: WizardContext,
         parentDisposable: Disposable
     ): ModuleWizardStep {
+        val savedUrl = InitializrSettings.getInstance().serverUrl
         if (loadedMetadata == null) {
             val result = arrayOfNulls<InitializrMetadata?>(1)
             val ok = ProgressManager.getInstance().runProcessWithProgressSynchronously(
                 {
                     try {
-                        result[0] = InitializrClient().fetchMetadata()
+                        result[0] = InitializrClient(savedUrl).fetchMetadata()
                     } catch (e: Exception) {
                         result[0] = null
                     }
@@ -61,13 +63,12 @@ class SpringInitializrModuleBuilder : ModuleBuilder() {
             loadedMetadata = result[0]
             if (!ok || loadedMetadata == null) {
                 Messages.showErrorDialog(
-                    "Could not load metadata from the Spring Initializr server. " +
-                        "Check your network connection; Finish is disabled until reachable.",
+                    "Could not load metadata from $savedUrl. Check your network connection or press Reload in the wizard after correcting the URL.",
                     "Spring Initializr"
                 )
             }
         }
-        return SettingsStep(state, loadedMetadata)
+        return SettingsStep(state, loadedMetadata, savedUrl)
     }
 
     override fun createWizardSteps(

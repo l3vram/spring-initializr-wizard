@@ -9,6 +9,7 @@ import com.intellij.util.ui.FormBuilder
 import io.springinitio.initializr.client.InitializrClient
 import io.springinitio.initializr.client.InitializrException
 import io.springinitio.initializr.client.InitializrMetadata
+import io.springinitio.initializr.settings.InitializrSettings
 import java.awt.BorderLayout
 import javax.swing.JButton
 import javax.swing.JComboBox
@@ -17,12 +18,13 @@ import javax.swing.JPanel
 
 class SettingsStep(
     private val state: WizardState,
-    metadata: InitializrMetadata?
+    metadata: InitializrMetadata?,
+    initialServerUrl: String = InitializrSettings.DEFAULT_SERVER_URL
 ) : ModuleWizardStep() {
 
     private var metadata: InitializrMetadata? = metadata
 
-    private val serverUrlField = JBTextField("https://start.spring.io")
+    private val serverUrlField = JBTextField(initialServerUrl)
     private val reloadButton = JButton("Reload")
     private val typeCombo = JComboBox<String>(arrayOf("maven-project", "gradle-project", "gradle-kotlin-dsl"))
     private val languageCombo = JComboBox<String>()
@@ -70,7 +72,7 @@ class SettingsStep(
         wireReload()
         updateComboEnablement()
         if (metadata == null) {
-            statusLabel.text = "Metadata unavailable; check the server URL and press Reload"
+            statusLabel.text = "<html>Metadata unavailable; check the server URL and press Reload</html>"
         }
     }
 
@@ -102,6 +104,16 @@ class SettingsStep(
         md.name?.default?.let { setProgrammatically(nameField, it) }
         md.description?.default?.let { setProgrammatically(descriptionField, it) }
         md.packageName?.default?.let { setProgrammatically(packageNameField, it) }
+
+        if (md.name?.default == null) setProgrammatically(nameField, artifactIdField.text)
+        if (md.packageName?.default == null) {
+            val g = groupIdField.text.trim()
+            val a = artifactIdField.text.trim()
+            setProgrammatically(
+                packageNameField,
+                ProjectFields.sanitizePackageName(if (g.isNotEmpty()) "$g.$a" else a)
+            )
+        }
     }
 
     private fun setProgrammatically(field: JBTextField, value: String) {
@@ -137,6 +149,7 @@ class SettingsStep(
     }
 
     private fun recomputeDerivedFields() {
+        if (syncing) return
         val artifactId = artifactIdField.text
         val group = groupIdField.text.trim()
         if (!nameEditedManually) setProgrammatically(nameField, artifactId)
@@ -152,7 +165,7 @@ class SettingsStep(
         reloadButton.addActionListener {
             val rawUrl = serverUrlField.text.trim()
             if (rawUrl.isBlank()) {
-                statusLabel.text = "Server URL must not be blank"
+                statusLabel.text = "<html>Server URL must not be blank</html>"
                 return@addActionListener
             }
             val url = rawUrl.removeSuffix("/")
@@ -183,8 +196,12 @@ class SettingsStep(
                 applyMetadataDefaults()
                 updateComboEnablement()
                 statusLabel.text = ""
+                InitializrSettings.getInstance().serverUrl = url
             } else {
-                statusLabel.text = "Could not reach $url: ${failureMessage ?: "unknown error"}"
+                val message = "Could not reach $url: ${failureMessage ?: "unknown error"}"
+                statusLabel.text = "<html>" +
+                    com.intellij.openapi.util.text.StringUtil.escapeXmlEntities(message) +
+                    "</html>"
             }
         }
     }
@@ -208,6 +225,7 @@ class SettingsStep(
         state.serverUrl = serverUrlField.text.trim().removeSuffix("/")
         state.metadata = metadata
         state.groups = metadata?.dependencies?.values ?: emptyList()
+        InitializrSettings.getInstance().serverUrl = state.serverUrl
     }
 
     override fun validate(): Boolean {
@@ -233,7 +251,9 @@ class SettingsStep(
 
         if (errors.isNotEmpty()) {
             val message = errors.joinToString("\n")
-            statusLabel.text = message
+            statusLabel.text = errors.joinToString(
+                separator = "<br>", prefix = "<html>", postfix = "</html>"
+            ) { com.intellij.openapi.util.text.StringUtil.escapeXmlEntities(it) }
             throw ConfigurationException(message)
         }
         statusLabel.text = ""

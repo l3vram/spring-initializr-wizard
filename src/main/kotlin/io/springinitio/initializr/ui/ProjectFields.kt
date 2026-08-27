@@ -1,8 +1,8 @@
 package io.springinitio.initializr.ui
 
 internal object ProjectFields {
-    private val ID_PATTERN = Regex("[a-zA-Z0-9._-]+")
     const val ID_PATTERN_TEXT = "[a-zA-Z0-9._-]+"
+    private val ID_PATTERN = Regex(ID_PATTERN_TEXT)
 
     private val JAVA_SEGMENT_PATTERN = Regex("[a-zA-Z_$][a-zA-Z0-9_$]*")
 
