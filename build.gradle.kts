@@ -23,7 +23,7 @@ dependencies {
         pluginVerifier()
         zipSigner()
     }
-    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     implementation("com.google.code.gson:gson:2.11.0")
 }
