@@ -3,9 +3,11 @@ package io.springinitio.initializr.ui
 import com.intellij.ide.util.projectWizard.ModuleWizardStep
 import com.intellij.openapi.options.ConfigurationException
 import com.intellij.openapi.progress.ProgressManager
+import com.intellij.ui.JBColor
 import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBTextField
 import com.intellij.util.ui.FormBuilder
+import com.intellij.util.ui.JBUI
 import io.springinitio.initializr.client.InitializrClient
 import io.springinitio.initializr.client.InitializrException
 import io.springinitio.initializr.client.InitializrMetadata
@@ -38,16 +40,25 @@ class SettingsStep(
     private val nameField = JBTextField()
     private val descriptionField = JBTextField()
     private val packageNameField = JBTextField()
-    private val statusLabel = JBLabel().apply { foreground = java.awt.Color.RED }
+    private val statusLabel = JBLabel().apply {
+        foreground = JBColor.RED
+        border = JBUI.Borders.emptyTop(10)
+    }
 
     private var nameEditedManually = false
     private var packageNameEditedManually = false
     private var syncing = false
+    private var verifiedServerUrl: String = initialServerUrl.trim().removeSuffix("/")
 
     private val mainPanel: JPanel = JPanel(BorderLayout()).apply {
+        border = JBUI.Borders.empty(12, 16)
         val serverUrlPanel = JPanel(BorderLayout()).apply {
             add(serverUrlField, BorderLayout.CENTER)
-            add(reloadButton, BorderLayout.EAST)
+            val reloadWrapper = JPanel(BorderLayout()).apply {
+                border = JBUI.Borders.emptyLeft(8)
+                add(reloadButton, BorderLayout.CENTER)
+            }
+            add(reloadWrapper, BorderLayout.EAST)
         }
         val builder = FormBuilder.createFormBuilder()
             .addLabeledComponent("Server base URL:", serverUrlPanel)
@@ -74,6 +85,7 @@ class SettingsStep(
         updateComboEnablement()
         if (metadata == null) {
             statusLabel.text = "<html>Metadata unavailable; check the server URL and press Reload</html>"
+            verifiedServerUrl = ""
         }
     }
 
@@ -197,6 +209,7 @@ class SettingsStep(
                 applyMetadataDefaults()
                 updateComboEnablement()
                 statusLabel.text = ""
+                verifiedServerUrl = url
                 InitializrSettings.getInstance().serverUrl = url
             } else {
                 val message = "Could not reach $url: ${failureMessage ?: "unknown error"}"
@@ -226,12 +239,18 @@ class SettingsStep(
         state.serverUrl = serverUrlField.text.trim().removeSuffix("/")
         state.metadata = metadata
         state.groups = metadata?.dependencies?.values ?: emptyList()
-        InitializrSettings.getInstance().serverUrl = state.serverUrl
+        if (verifiedServerUrl.isNotEmpty() && state.serverUrl == verifiedServerUrl) {
+            InitializrSettings.getInstance().serverUrl = verifiedServerUrl
+        }
         onProjectNameChanged(state.artifactId)
     }
 
     override fun validate(): Boolean {
         val errors = mutableListOf<String>()
+        val typedUrl = serverUrlField.text.trim().removeSuffix("/")
+        if (typedUrl != verifiedServerUrl) {
+            errors += "Server URL changed but not loaded - press Reload to apply it"
+        }
         val groupId = groupIdField.text.trim()
         val artifactId = artifactIdField.text.trim()
         val name = nameField.text.trim()
