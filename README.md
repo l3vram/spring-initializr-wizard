@@ -1,55 +1,56 @@
 # Spring Initializr Wizard
 
-A JetBrains plugin that creates Spring Boot projects from any Spring Initializr
-server directly from the **New Project** wizard. Works in IntelliJ IDEA
-**Community** and all IntelliJ-based IDEs — not just Ultimate.
+Un plugin de JetBrains que crea proyectos Spring Boot desde cualquier servidor
+Spring Initializr directamente desde el asistente **Nuevo Proyecto**. Funciona en
+IntelliJ IDEA **Community** y en todos los IDEs basados en IntelliJ, no solo en
+Ultimate.
 
 > ![screenshot](docs/screenshot.png)
 
-## Features
+## Características
 
-- New Project wizard entry for Spring Initializr alongside the built-in options.
-- Point at any Initializr-compatible server (defaults to `https://start.spring.io`).
-- Pick language, build tool, Java version, packaging, and dependencies.
-- Generates a ready-to-open project on disk.
-- Runs on IntelliJ IDEA Community (the built-in Spring wizard is Ultimate-only).
+- Entrada del asistente Nuevo Proyecto para Spring Initializr junto a las opciones integradas.
+- Apunta a cualquier servidor compatible con Initializr (por defecto `https://start.spring.io`).
+- Selecciona idioma, herramienta de construcción, versión de Java, empaquetamiento y dependencias.
+- Genera un proyecto listo para abrir en disco.
+- Se ejecuta en IntelliJ IDEA Community (el asistente Spring integrado es solo para Ultimate).
 
-## Install
+## Instalación
 
-- **Marketplace:** search "Spring Initializr Wizard" in IDEA ▸ Plugins ▸ Marketplace.
-- **From disk:** download the zip from the releases page and install via
-  Settings ▸ Plugins ▸ ⚙ ▸ Install Plugin from Disk.
+- **Marketplace:** busca "Spring Initializr Wizard" en IDEA ▸ Plugins ▸ Marketplace.
+- **Desde disco:** descarga el archivo zip desde la página de versiones e instala a través de
+  Ajustes ▸ Plugins ▸ ⚙ ▸ Instalar Plugin desde Disco.
 
-## Usage
+## Uso
 
-1. File ▸ New ▸ Project… ▸ **Spring Initializr Wizard**.
-2. Set the server URL (default `https://start.spring.io`).
-3. Choose language / build tool / Java version / packaging.
-4. Add the dependencies you need and click **Next**.
-5. Pick a location and finish — the project is generated and opened.
+1. Archivo ▸ Nuevo ▸ Proyecto… ▸ **Spring Initializr Wizard**.
+2. Establece la URL del servidor (por defecto `https://start.spring.io`).
+3. Elige idioma / herramienta de construcción / versión de Java / empaquetamiento.
+4. Agrega las dependencias que necesitas y haz clic en **Siguiente**.
+5. Elige una ubicación y finaliza, el proyecto se genera y abre.
 
-## Configuration
+## Configuración
 
-The **Server URL** field lets you target a self-hosted or mirrored Initializr
-instance (for air-gapped or corporate setups). Leave it at the default to use
-the public service.
+El campo **URL del Servidor** te permite apuntar a una instancia de Initializr
+alojada por ti o reflejada (para configuraciones aisladas o corporativas). Déjalo
+en el valor predeterminado para usar el servicio público.
 
-## FAQ
+## Preguntas Frecuentes
 
-**How is this different from Ultimate's built-in Spring wizard?**
-The built-in Initializr integration ships only with IntelliJ IDEA Ultimate. This
-plugin brings the same flow to the free Community edition and other IntelliJ
-platforms.
+**¿Cómo es diferente del asistente Spring integrado de Ultimate?**
+La integración Initializr integrada solo se incluye con IntelliJ IDEA Ultimate. Este
+plugin lleva el mismo flujo a la edición gratuita Community y otras plataformas de
+IntelliJ.
 
-## Disclaimer
+## Descargo de Responsabilidad
 
-This plugin uses the public Spring Initializr API; not affiliated with VMware Tanzu/Broadcom. Spring and Spring Boot are trademarks of their respective owners.
+Este plugin usa la API pública de Spring Initializr; no está afiliado con VMware Tanzu/Broadcom. Spring y Spring Boot son marcas registradas de sus respectivos propietarios.
 
-## License
+## Licencia
 
-Apache-2.0. See `LICENSE`.
+Apache-2.0. Ver `LICENSE`.
 
-## Development
+## Desarrollo
 
 ```bash
 ./gradlew runIde        # launch a sandbox IDE with the plugin installed
@@ -57,7 +58,7 @@ Apache-2.0. See `LICENSE`.
 ./gradlew verifyPlugin  # run the IntelliJ Plugin Verifier
 ```
 
-## Acknowledgments
+## Agradecimientos
 
-Built on top of [spring-io/initializr](https://github.com/spring-io/initializr),
-the engine behind start.spring.io.
+Construido sobre [spring-io/initializr](https://github.com/spring-io/initializr),
+el motor detrás de start.spring.io.
