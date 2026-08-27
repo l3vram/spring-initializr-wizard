@@ -24,9 +24,9 @@ class WizardState {
     fun toGenerationRequest(): GenerationRequest = GenerationRequest(
         type = type,
         language = language,
-        bootVersion = bootVersion,
+        bootVersion = bootVersion.ifEmpty { metadata?.bootVersion?.default ?: "" },
         packaging = packaging,
-        javaVersion = javaVersion,
+        javaVersion = javaVersion.ifEmpty { metadata?.javaVersion?.default ?: "17" },
         groupId = groupId,
         artifactId = artifactId,
         name = name,

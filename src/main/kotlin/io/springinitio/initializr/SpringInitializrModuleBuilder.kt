@@ -6,21 +6,29 @@ import com.intellij.ide.util.projectWizard.WizardContext
 import com.intellij.openapi.module.ModuleType
 import com.intellij.openapi.module.ModuleTypeManager
 import com.intellij.openapi.progress.ProgressManager
+import com.intellij.openapi.project.Project
+import com.intellij.openapi.module.ModifiableModuleModel
+import com.intellij.openapi.roots.ContentEntry
 import com.intellij.openapi.roots.ModifiableRootModel
 import com.intellij.openapi.roots.ui.configuration.ModulesProvider
 import com.intellij.openapi.ui.Messages
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.util.IconLoader
+import com.intellij.openapi.vfs.VfsUtil
 import io.springinitio.initializr.client.InitializrClient
+import io.springinitio.initializr.client.InitializrException
 import io.springinitio.initializr.client.InitializrMetadata
+import io.springinitio.initializr.gen.ProjectGenerator
 import io.springinitio.initializr.ui.DependenciesStep
 import io.springinitio.initializr.ui.SettingsStep
 import io.springinitio.initializr.ui.WizardState
+import java.nio.file.Paths
 
 class SpringInitializrModuleBuilder : ModuleBuilder() {
 
     private val state = WizardState()
     private var loadedMetadata: InitializrMetadata? = null
+    private var targetDir: java.io.File? = null
 
     override fun getModuleType(): ModuleType<*> =
         ModuleTypeManager.getInstance().findByID("JAVA_MODULE")
@@ -69,7 +77,39 @@ class SpringInitializrModuleBuilder : ModuleBuilder() {
         arrayOf(DependenciesStep(state))
 
     override fun setupRootModel(model: ModifiableRootModel) {
-        // Placeholder until plan 004 wires real generation.
-        doAddContentEntry(model)
+        val contentEntry = doAddContentEntry(model)
+        contentEntry?.file?.let { targetDir = java.io.File(it.path) }
+    }
+
+    override fun commitModule(project: Project, model: ModifiableModuleModel?): com.intellij.openapi.module.Module? {
+        val dir = targetDir ?: return super.commitModule(project, model)
+        val request = state.toGenerationRequest()
+        val ok = ProgressManager.getInstance().runProcessWithProgressSynchronously(
+            {
+                val indicator = ProgressManager.getInstance().progressIndicator
+                try {
+                    val result = ProjectGenerator(InitializrClient()).generate(request, dir.toPath(), indicator)
+                    if (result.skippedEntries.isNotEmpty()) {
+                        com.intellij.openapi.diagnostic.Logger.getInstance(
+                            SpringInitializrModuleBuilder::class.java
+                        ).warn("Skipped ${result.skippedEntries.size} archive entries escaping target: ${result.skippedEntries}")
+                    }
+                    VfsUtil.markDirtyAndRefresh(true, true, true, dir)
+                } catch (e: InitializrException) {
+                    Messages.showErrorDialog(
+                        e.message ?: "Unknown error during project generation",
+                        "Project Generation Failed"
+                    )
+                    throw RuntimeException(e.message ?: "Project Generation Failed")
+                }
+            },
+            "Generating Spring Boot project",
+            true,
+            project
+        )
+        if (!ok) {
+            throw RuntimeException("Project generation was cancelled")
+        }
+        return super.commitModule(project, model)
     }
 }
