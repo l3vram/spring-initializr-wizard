@@ -19,7 +19,8 @@ import javax.swing.JPanel
 class SettingsStep(
     private val state: WizardState,
     metadata: InitializrMetadata?,
-    initialServerUrl: String = InitializrSettings.DEFAULT_SERVER_URL
+    initialServerUrl: String = InitializrSettings.DEFAULT_SERVER_URL,
+    private val onProjectNameChanged: (String) -> Unit = {}
 ) : ModuleWizardStep() {
 
     private var metadata: InitializrMetadata? = metadata
@@ -226,6 +227,7 @@ class SettingsStep(
         state.metadata = metadata
         state.groups = metadata?.dependencies?.values ?: emptyList()
         InitializrSettings.getInstance().serverUrl = state.serverUrl
+        onProjectNameChanged(state.artifactId)
     }
 
     override fun validate(): Boolean {
