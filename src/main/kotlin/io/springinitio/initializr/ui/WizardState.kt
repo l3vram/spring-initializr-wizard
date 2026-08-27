@@ -17,9 +17,11 @@ class WizardState {
     var javaVersion: String = "17"
     var groupId: String = ""
     var artifactId: String = ""
+    var version: String = "0.0.1-SNAPSHOT"
     var name: String = ""
     var description: String = ""
     var packageName: String = ""
+    var serverUrl: String = "https://start.spring.io"
 
     fun toGenerationRequest(): GenerationRequest = GenerationRequest(
         type = type,
@@ -29,6 +31,7 @@ class WizardState {
         javaVersion = javaVersion.ifEmpty { metadata?.javaVersion?.default ?: "17" },
         groupId = groupId,
         artifactId = artifactId,
+        version = version.ifBlank { metadata?.version?.default ?: "0.0.1-SNAPSHOT" },
         name = name,
         description = description,
         packageName = packageName,

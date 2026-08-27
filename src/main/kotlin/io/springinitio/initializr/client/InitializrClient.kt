@@ -25,6 +25,7 @@ class InitializrClient(
             .uri(URI.create("$baseUrl/metadata/client"))
             .timeout(Duration.ofSeconds(30))
             .header("User-Agent", userAgent)
+            .header("Accept", "application/vnd.initializr.v2.2+json")
             .GET()
             .build()
         val response = http.send(request, HttpResponse.BodyHandlers.ofString())
