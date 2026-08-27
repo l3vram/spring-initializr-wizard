@@ -45,9 +45,31 @@ class FieldValidationTest {
     }
 
     @Test
-    fun `package name follows id pattern`() {
+    fun `package name accepted`() {
         assertTrue(ProjectFields.isValidPackageName("com.example.demo"))
+        assertTrue(ProjectFields.isValidPackageName("com.example.my_app"))
+        assertTrue(ProjectFields.isValidPackageName("a"))
+        assertTrue(ProjectFields.isValidPackageName("com.example.demo2"))
+    }
+
+    @Test
+    fun `package name rejected`() {
+        assertFalse(ProjectFields.isValidPackageName(""))
+        assertFalse(ProjectFields.isValidPackageName("   "))
+        assertFalse(ProjectFields.isValidPackageName("my-app"))
+        assertFalse(ProjectFields.isValidPackageName("com..example"))
+        assertFalse(ProjectFields.isValidPackageName(".com.example"))
+        assertFalse(ProjectFields.isValidPackageName("com.example."))
+        assertFalse(ProjectFields.isValidPackageName("com.1example"))
+        assertFalse(ProjectFields.isValidPackageName("com.class.demo"))
         assertFalse(ProjectFields.isValidPackageName("com.example.demo!"))
+    }
+
+    @Test
+    fun `package name sanitized`() {
+        assertTrue(ProjectFields.sanitizePackageName("com.example.my-app") == "com.example.my_app")
+        assertTrue(ProjectFields.sanitizePackageName("com.example.2fast") == "com.example._2fast")
+        assertTrue(ProjectFields.sanitizePackageName("com..example.") == "com.example")
     }
 
     @Test
