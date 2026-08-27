@@ -119,4 +119,19 @@ class WizardStateTest {
         val state = WizardState()
         assertEquals("https://start.spring.io", state.serverUrl)
     }
+
+    @Test
+    fun `toGenerationRequest joins three selected dependencies for the commitModule request`() {
+        val state = WizardState().apply {
+            groupId = "com.example"
+            artifactId = "demo"
+            selectedDependencies.add("web")
+            selectedDependencies.add("data-jpa")
+            selectedDependencies.add("security")
+        }
+
+        val form = state.toGenerationRequest().toForm()
+
+        assertEquals("web,data-jpa,security", form["dependencies"])
+    }
 }
