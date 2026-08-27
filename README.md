@@ -11,7 +11,7 @@ Ultimate.
 
 - Entrada del asistente Nuevo Proyecto para Spring Initializr junto a las opciones integradas.
 - Apunta a cualquier servidor compatible con Initializr (por defecto `https://start.spring.io`).
-- Selecciona idioma, herramienta de construcción, versión de Java, empaquetamiento y dependencias.
+- Selecciona lenguaje, herramienta de construcción, versión de Java, empaquetamiento y dependencias.
 - Genera un proyecto listo para abrir en disco.
 - Se ejecuta en IntelliJ IDEA Community (el asistente Spring integrado es solo para Ultimate).
 
@@ -25,7 +25,7 @@ Ultimate.
 
 1. Archivo ▸ Nuevo ▸ Proyecto… ▸ **Spring Initializr Wizard**.
 2. Establece la URL del servidor (por defecto `https://start.spring.io`).
-3. Elige idioma / herramienta de construcción / versión de Java / empaquetamiento.
+3. Elige lenguaje / herramienta de construcción / versión de Java / empaquetamiento.
 4. Agrega las dependencias que necesitas y haz clic en **Siguiente**.
 5. Elige una ubicación y finaliza, el proyecto se genera y abre.
 
