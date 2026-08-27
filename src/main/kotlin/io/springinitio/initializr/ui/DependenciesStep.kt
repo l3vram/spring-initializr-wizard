@@ -93,6 +93,7 @@ class DependenciesStep(
     }
 
     private val rootPanel: JPanel = JPanel(BorderLayout()).apply {
+        border = JBUI.Borders.empty(8, 10)
         add(splitter, BorderLayout.CENTER)
         add(countLabel, BorderLayout.SOUTH)
         preferredSize = JBUI.size(720, 420)
@@ -124,13 +125,16 @@ class DependenciesStep(
             JComponent.WHEN_FOCUSED
         )
 
+        selectedList.toolTipText = "Click × to remove, or press Delete"
         selectedList.addMouseListener(object : MouseAdapter() {
             override fun mouseClicked(e: MouseEvent) {
-                if (e.clickCount == 2) {
-                    val idx = selectedList.locationToIndex(e.point)
-                    if (idx >= 0) {
-                        toggleChosen(selectedModel.getElementAt(idx))
-                    }
+                val idx = selectedList.locationToIndex(e.point)
+                if (idx < 0) return
+                val bounds = selectedList.getCellBounds(idx, idx) ?: return
+                if (!bounds.contains(e.point)) return
+                val inRemoveZone = e.point.x >= bounds.x + bounds.width - JBUI.scale(REMOVE_ZONE_WIDTH)
+                if (inRemoveZone || e.clickCount == 2) {
+                    toggleChosen(selectedModel.getElementAt(idx))
                 }
             }
         })
@@ -314,6 +318,7 @@ class DependenciesStep(
             removeLabel.isOpaque = false
             nameLabel.font = nameLabel.font.deriveFont(Font.BOLD)
             groupLabel.font = groupLabel.font.deriveFont(groupLabel.font.size2D - 1f)
+            removeLabel.border = JBUI.Borders.empty(0, 8)
             textPanel.isOpaque = false
             textPanel.add(nameLabel)
             textPanel.add(groupLabel)
@@ -351,5 +356,6 @@ class DependenciesStep(
     companion object {
         private const val CARD_LIST = "list"
         private const val CARD_EMPTY = "empty"
+        private const val REMOVE_ZONE_WIDTH = 28
     }
 }
